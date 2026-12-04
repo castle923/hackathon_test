@@ -32,7 +32,7 @@
 - [ ] [P3] `server/index.mjs`: `POST /api/check` Gemini Flash 프록시(키는 `GEMINI_API_KEY`), 입력 2000자 제한, 키 없으면 503. `GET /healthz`. 검증: 로컬 `/healthz` 200
 
 ## P4 통합·배포·제출
-- [ ] [P4] Vite + React + TS 스캐폴딩(`package.json` build·test·typecheck 스크립트, vitest + jsdom + testing-library, `index.html`, `src/main.tsx`), 해시 라우팅 `#/`·`#/history`·`#/stats`, 상단 탭. 검증: `npm run build` 성공
+- [x] [P4] Vite + React + TS 스캐폴딩(`package.json` build·test·typecheck 스크립트, vitest + jsdom + testing-library, `index.html`, `src/main.tsx`), 해시 라우팅 `#/`·`#/history`·`#/stats`, 상단 탭. 검증: `npm run build` 성공
 - [ ] [P4] 디자인 토큰(`src/styles/app.css`: `--accent`, `--danger`, `--caution`, `--safe`, 다크 모드, 명암비 AA), `.env.example`(`VITE_CHECK_API`, `GEMINI_API_KEY` 주석). 검증: 375·1280px 스크린샷
 - [ ] [P4] P1·P2·P3 연결(`CheckPage onChecked`→`saveCheck`, 앱 시작 시 `seedIfEmpty`). 파트 결과물이 아직 없으면 자리만 만들고 TEAM.md에 연결 방법 코멘트. 검증: 데모 경로 5단계 콘솔 에러 0
 - [ ] [P4] 첫 배포 `firebase deploy --only hosting --config firebase.static.json` → README에 `데모 URL: https://...` 한 줄. 검증: URL에서 데모 경로 동작
