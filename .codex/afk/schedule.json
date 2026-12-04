@@ -1,0 +1,23 @@
+{
+  "eventDate": "2026-12-05",
+  "kickoff": "12:30",
+  "sessions": [
+    [
+      "14:00",
+      "14:40"
+    ],
+    [
+      "15:00",
+      "15:40"
+    ],
+    [
+      "16:00",
+      "16:40"
+    ]
+  ],
+  "featureFreeze": "16:40",
+  "codeFreeze": "17:00",
+  "deadline": "17:30",
+  "maxAutoContinues": 60,
+  "maxSameTaskRepeats": 4
+}

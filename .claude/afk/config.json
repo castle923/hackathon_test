@@ -1,0 +1,52 @@
+{
+  "eventDate": "2026-12-05",
+  "timezoneNote": "로컬 시스템 시각(KST) 기준. eventDate가 null이면 '오늘'로 간주",
+  "kickoff": "12:30",
+  "sessions": [
+    {
+      "name": "Session 1",
+      "afk": [
+        "14:00",
+        "14:40"
+      ],
+      "free": [
+        "14:40",
+        "15:00"
+      ]
+    },
+    {
+      "name": "Session 2",
+      "afk": [
+        "15:00",
+        "15:40"
+      ],
+      "free": [
+        "15:40",
+        "16:00"
+      ]
+    },
+    {
+      "name": "Session 3",
+      "afk": [
+        "16:00",
+        "16:40"
+      ],
+      "free": [
+        "16:40",
+        "17:00"
+      ]
+    }
+  ],
+  "featureFreeze": "16:40",
+  "codeFreeze": "17:00",
+  "deadline": "17:30",
+  "maxAutoContinues": 60,
+  "maxSameTaskRepeats": 4,
+  "team": {
+    "fetchEveryMin": 3,
+    "reviewEveryMin": 20
+  },
+  "untilDeliverable": true,
+  "untilDeliverableNote": "true면 package.json(build)과 README의 `데모 URL: https://...`가 생길 때까지 AFK가 꺼져 있어도 Stop 훅이 멈추지 않게 한다. 끄려면 false.",
+  "maxIdleChecks": 10
+}

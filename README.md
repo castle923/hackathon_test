@@ -1,0 +1,45 @@
+# 문자 지킴이 (테스트)
+
+수상한 문자를 붙여 넣으면 위험 신호와 해야 할 일을 쉬운 말로 알려주는 웹앱. 2026 DevFest AFK 해커톤 하네스 테스트용 주제다.
+
+> 배포 전이다. P4가 배포하면 이 자리에 데모 주소 한 줄을 넣는다(훅이 그 줄로 심사 결과물 완성을 판단한다).
+
+- 제품 설명과 데모 경로: [docs/PRD.md](docs/PRD.md)
+- 파트와 소유 폴더: [docs/TEAM.md](docs/TEAM.md)
+- 작업 큐: [docs/TASKS.md](docs/TASKS.md) · 진행 기록과 사람이 할 일: [docs/PROGRESS.md](docs/PROGRESS.md)
+
+---
+
+## 하네스 사용법 (팀원용)
+
+AFK 세션(40분)에는 사람이 키보드를 쓸 수 없어서, 에이전트가 질문·승인 없이 `docs/TASKS.md`를 처리하도록 구성했다. 규칙은 [CLAUDE.md](CLAUDE.md)(원본)와 [AGENTS.md](AGENTS.md)(Codex·Antigravity용 요약).
+
+### 세션 전에 각자 할 일
+
+1. 저장소 클론, `git config user.name`이 [docs/TEAM.md](docs/TEAM.md) 담당 표 첫 칸과 같은지 확인
+2. Node.js 18 이상. Windows PowerShell이면 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`(npm·firebase 실행 차단 해제)
+3. `gh auth login`(PR을 쓰기 위해), 푸시 한 번 시험
+4. 쓰는 도구에서 이 폴더를 한 번 열어 신뢰 확인 창을 미리 넘긴다
+5. P4(배포 담당)만: `firebase login` 후 첫 배포를 직접 한 번
+
+### Claude Code
+
+`.claude/settings.json`이 권한 확인을 끄고(위험 명령은 deny), 훅이 시간·작업 큐·팀 코멘트를 알려주고 멈춤을 막는다. 세션 직전에 `/afk`, 끝나면 `/afk off`.
+
+### Antigravity
+
+`AGENTS.md`를 규칙으로 읽고, `.agents/hooks.json`의 훅이 같은 역할을 한다(일반 명령 자동 승인, 위험·사람 몫 명령 차단, 할 일이 남으면 멈춤 방지). 세션 직전에:
+
+```powershell
+node .agents/hooks/ag.mjs on
+```
+
+그다음 에이전트에게 "AGENTS.md대로 TASKS.md의 내 파트 항목을 처리하라"고 지시하고 손을 뗀다. 끝내려면 `node .agents/hooks/ag.mjs off`. Antigravity 설정에서 Terminal execution policy를 Turbo, Review policy를 Always Proceed로 두고, Customizations > Hooks에서 훅이 켜져 있는지 확인한다.
+
+### Codex
+
+`.codex/config.toml`(승인 없음)과 `.codex/hooks.json`. 독립 메시지로 `$afk`.
+
+### 배포
+
+P4의 에이전트만 실행한다: `firebase deploy --only hosting --config firebase.static.json` (프로젝트 `hackathon-6343c`, `.firebaserc`).

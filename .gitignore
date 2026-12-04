@@ -1,0 +1,33 @@
+# secrets
+.env
+.env.local
+.env.production
+*.pem
+*service-account*.json
+
+# AFK runtime state
+.afk-codex/
+.claude/afk/AFK_ON
+.claude/afk/state.json
+.claude/afk/sync.json
+.claude/settings.local.json
+
+# deps / build
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+.venv/
+*.log
+
+# firebase
+.firebase/
+firebase-debug.log
+
+# Antigravity hook state (per machine)
+.claude/afk/ag-state.json
+
+# large model weights (do not commit; YOLO is on hold)
+*.pt
+*.onnx

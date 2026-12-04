@@ -1,0 +1,9 @@
+# Append-only team logs: on concurrent edits keep both sides instead of conflicting.
+docs/PROGRESS.md merge=union
+docs/TEAM.md merge=union
+
+# Same line endings on Windows and macOS, so diffs and rebases stay small.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

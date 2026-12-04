@@ -1,0 +1,27 @@
+{
+  "afk-session": {
+    "SessionStart": [
+      { "type": "command", "command": "node .agents/hooks/ag.mjs session", "timeout": 30 }
+    ]
+  },
+  "afk-clock": {
+    "PreInvocation": [
+      { "type": "command", "command": "node .agents/hooks/ag.mjs turn", "timeout": 10 }
+    ]
+  },
+  "afk-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node .agents/hooks/ag.mjs tool", "timeout": 10 }
+        ]
+      }
+    ]
+  },
+  "afk-continue": {
+    "Stop": [
+      { "type": "command", "command": "node .agents/hooks/ag.mjs stop", "timeout": 30 }
+    ]
+  }
+}

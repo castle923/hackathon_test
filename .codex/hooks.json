@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"import(require('node:url').pathToFileURL(require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'.codex','afk','afk.mjs')).href).then(m=>m.main('context')).catch(e=>{console.error('[AFK]',e.message);process.exitCode=1})\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"import(require('node:url').pathToFileURL(require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'.codex','afk','afk.mjs')).href).then(m=>m.main('prompt')).catch(e=>{console.error('[AFK]',e.message);process.exitCode=1})\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"import(require('node:url').pathToFileURL(require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'.codex','afk','afk.mjs')).href).then(m=>m.main('stop')).catch(e=>{console.error('[AFK]',e.message);process.exitCode=1})\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
