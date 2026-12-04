@@ -34,7 +34,7 @@ AFK 세션(40분)에는 사람이 키보드를 쓸 수 없어서, 에이전트�
 node .agents/hooks/ag.mjs on
 ```
 
-그다음 에이전트에게 "AGENTS.md대로 TASKS.md의 내 파트 항목을 처리하라"고 지시하고 손을 뗀다. 끝내려면 `node .agents/hooks/ag.mjs off`. Antigravity 설정에서 Terminal execution policy를 Turbo, Review policy를 Always Proceed로 두고, Customizations > Hooks에서 훅이 켜져 있는지 확인한다.
+그다음 에이전트에게 "AGENTS.md대로 TASKS.md의 내 파트 항목을 처리하라"고 지시하고 손을 뗀다. 셀프 채점은 "judge 스킬로 채점하라"고 하면 심사관 서브에이전트 3명(`.agents/agents/`)이 병렬로 돈다. 끝내려면 `node .agents/hooks/ag.mjs off`. Antigravity 설정에서 Terminal execution policy를 Turbo, Review policy를 Always Proceed로 두고, Customizations > Hooks에서 훅이 켜져 있는지 확인한다.
 
 ### Codex
 

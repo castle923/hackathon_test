@@ -54,6 +54,9 @@
 ## 도구별 실행 방법
 
 - **Claude Code:** `/afk`로 시작, `/afk off`로 종료. 훅은 `.claude/settings.json`.
-- **Antigravity:** 세션 직전에 `node .agents/hooks/ag.mjs on`을 실행하고, 같은 대화에서 "AGENTS.md대로 TASKS.md 내 파트 항목을 처리하라"고 지시한 뒤 손을 뗀다. 끝내려면 `node .agents/hooks/ag.mjs off`. 상태는 `node .agents/hooks/ag.mjs status`. `.agents/hooks.json`의 훅이 남은 시간을 알려주고, 일반 명령을 자동 승인하고, 위험한 명령과 사람 몫 명령을 막고, 할 일이 남아 있으면 멈춤을 막는다. `.agents/skills/`의 `$` 명령 스킬은 Codex용이니 Antigravity에서는 쓰지 않는다.
+- **Antigravity:** 세션 직전에 `node .agents/hooks/ag.mjs on`을 실행하고, 같은 대화에서 "AGENTS.md대로 TASKS.md 내 파트 항목을 처리하라"고 지시한 뒤 손을 뗀다. 끝내려면 `node .agents/hooks/ag.mjs off`. 상태는 `node .agents/hooks/ag.mjs status`. `.agents/hooks.json`의 훅이 남은 시간을 알려주고, 일반 명령을 자동 승인하고, 위험한 명령과 사람 몫 명령을 막고, 할 일이 남아 있으면 멈춤을 막는다. `.agents/skills/` 중 `afk`(`$afk`)는 Codex 전용이니 쓰지 않는다. 셀프 채점은 `judge` 스킬로 한다.
+  - **서브에이전트(`.agents/agents/`)**: 심사관 `judge-founder`·`judge-engineer`·`judge-investor`와 `demo-qa`. 모두 파일을 고치지 않는 읽기·실행 전용이다.
+  - **병렬 실행**: 심사관 3명은 `invoke_subagent` 한 번에 `Subagents` 배열로 함께 넘겨 동시에 돌린다(작업 공간 `inherit`). 데모 검증이 필요하면 `demo-qa`를 띄워 두고 기다리지 않고 내 다음 TASKS 항목을 계속한다. 결과가 오면 BROKEN·TOP_FIXES 중 결과물에 직결되는 것만 내 파트 TASKS에 넣는다.
+  - **코드를 쓰는 서브에이전트는 만들지 않는다.** 같은 노트북에서 두 에이전트가 같은 저장소를 고치면 팀원 4명 사이의 충돌 규칙이 깨진다. 병렬 구현은 팀원 간 파트 분담으로만 한다.
 - **Codex:** 독립 메시지로 `$afk`를 보내고 훅이 활성화를 확인한 세션에서만 작업한다. 항목을 시작하기 전 `node .codex/afk/afk.mjs status`를 실행한다. 검증은 `$verification-loop`, 웹 데모는 `$browser-qa`.
 - 공통: 자유시간이 되면 하던 항목을 안전한 지점에서 끝내 커밋·푸시하고 PROGRESS.md 맨 위 `## 사람이 볼 것`(완료·막힘·HUMAN QUEUE·다음 계획)을 갱신한다.
