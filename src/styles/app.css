@@ -1,11 +1,85 @@
-:root { font-family: system-ui, -apple-system, 'Noto Sans KR', sans-serif; line-height: 1.5; }
+/* 디자인 토큰 — 모든 파트가 이 변수만 쓴다. 명암비는 배경 대비 WCAG AA(본문 4.5:1) 이상. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --border: #d0d4db;
+  --text: #16181d;
+  --text-muted: #4a505c;          /* on --bg 8.3:1 */
+  --accent: #1f5fbf;              /* on --bg 6.0:1 */
+  --accent-contrast: #ffffff;
+  --danger: #b3261e;              /* 위험 — on --bg 6.5:1 */
+  --danger-bg: #fdecea;
+  --caution: #8a5300;             /* 주의 — on --bg 6.2:1 */
+  --caution-bg: #fff4e0;
+  --safe: #1e6b34;                /* 안전 — on --bg 6.6:1 */
+  --safe-bg: #e7f5ea;
+  --mark-bg: #ffe27a;
+  --radius: 10px;
+  --space: 16px;
+  --tap: 44px;                    /* 최소 터치 크기 */
+  --font-size: 1rem;
+  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121418;
+    --surface: #1c1f26;
+    --border: #3a3f4a;
+    --text: #eceef2;
+    --text-muted: #b4bac6;
+    --accent: #8ab4ff;
+    --accent-contrast: #0b1a33;
+    --danger: #ff8a80;
+    --danger-bg: #3a1714;
+    --caution: #ffc266;
+    --caution-bg: #36270b;
+    --safe: #7fd99a;
+    --safe-bg: #12301b;
+    --mark-bg: #6b5600;
+  }
+}
+
+/* 큰 글씨 모드: <html class="large-text"> */
+:root.large-text { --font-size: 1.25rem; }
+
 * { box-sizing: border-box; }
-body { margin: 0; }
-.app { max-width: 960px; margin: 0 auto; padding: 0 16px; min-height: 100vh; display: flex; flex-direction: column; }
-.app-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+a { color: var(--accent); }
+mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 0 2px; }
+button, .btn {
+  min-height: var(--tap); padding: 0 18px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: inherit; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); font-weight: 700; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 위험도 배지: 색 + 글자 함께 */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+.badge-danger { color: var(--danger); background: var(--danger-bg); }
+.badge-caution { color: var(--caution); background: var(--caution-bg); }
+.badge-safe { color: var(--safe); background: var(--safe-bg); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space); }
+
+/* 레이아웃 */
+.app { max-width: 960px; margin: 0 auto; padding: 0 var(--space); min-height: 100vh; display: flex; flex-direction: column; }
+.app-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .brand { font-size: 1.25rem; margin: 0; }
 .tabs { display: flex; gap: 4px; }
-.tab { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 8px; text-decoration: none; color: inherit; }
-.tab[aria-current='page'] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
-.app-main { flex: 1; }
-.app-footer { padding: 16px 0; font-size: 0.875rem; opacity: 0.8; }
+.tab { min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 14px; border-radius: var(--radius); text-decoration: none; color: var(--text); }
+.tab[aria-current='page'] { background: var(--accent); color: var(--accent-contrast); font-weight: 700; }
+.app-main { flex: 1; padding: var(--space) 0; }
+.app-footer { padding: var(--space) 0; font-size: 0.875rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+.placeholder { color: var(--text-muted); }
+
+@media (max-width: 480px) {
+  .app-header { flex-direction: column; align-items: stretch; }
+  .tabs { justify-content: space-between; }
+  .tab { flex: 1; justify-content: center; padding: 0 8px; }
+}

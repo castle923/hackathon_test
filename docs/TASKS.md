@@ -33,7 +33,7 @@
 
 ## P4 통합·배포·제출
 - [x] [P4] Vite + React + TS 스캐폴딩(`package.json` build·test·typecheck 스크립트, vitest + jsdom + testing-library, `index.html`, `src/main.tsx`), 해시 라우팅 `#/`·`#/history`·`#/stats`, 상단 탭. 검증: `npm run build` 성공
-- [ ] [P4] 디자인 토큰(`src/styles/app.css`: `--accent`, `--danger`, `--caution`, `--safe`, 다크 모드, 명암비 AA), `.env.example`(`VITE_CHECK_API`, `GEMINI_API_KEY` 주석). 검증: 375·1280px 스크린샷
+- [x] [P4] 디자인 토큰(`src/styles/app.css`: `--accent`, `--danger`, `--caution`, `--safe`, 다크 모드, 명암비 AA), `.env.example`(`VITE_CHECK_API`, `GEMINI_API_KEY` 주석). 검증: 375·1280px 스크린샷
 - [ ] [P4] P1·P2·P3 연결(`CheckPage onChecked`→`saveCheck`, 앱 시작 시 `seedIfEmpty`). 파트 결과물이 아직 없으면 자리만 만들고 TEAM.md에 연결 방법 코멘트. 검증: 데모 경로 5단계 콘솔 에러 0
 - [ ] [P4] 첫 배포 `firebase deploy --only hosting --config firebase.static.json` → README에 `데모 URL: https://...` 한 줄. 검증: URL에서 데모 경로 동작
 - [ ] [P4] README 심사위원용: 첫 화면 3줄(누가·왜·어떻게), 데모 경로 5단계, A/B/C/D 근거(출처 또는 "추정"), 로컬 실행, 개인정보(원문 미저장) 설명. 검증: 새 클론에서 README 명령대로 실행됨
