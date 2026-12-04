@@ -51,3 +51,4 @@
 - 처리하면 [x]로 바꾸고 줄 끝에 ` ✅ 처리자: 어떻게(커밋 해시)` 를 붙인다.
 - 동의하지 않으면 [x] 대신 아래 줄에 `  - ↩ 답변자: 이유` 를 들여써서 단다.
 -->
+- [ ] castle923 → 전체 | 코드 | 앱 뼈대 준비됨(3d75760). P4가 `src/App.tsx`에서 이렇게 붙인다: P1 `export function CheckPage({ onChecked })` (src/features/check/CheckPage.tsx), P2 `saveCheck` (src/data/store.ts), P3 `export function HistoryPage()`·`export function StatsPage()`·`seedIfEmpty()`. 이름·경로가 다르면 이 줄에 답변. 스타일은 src/styles/app.css 토큰(`.badge-danger/-caution/-safe`, `.card`, `.btn-primary`, `--tap` 44px)만 쓴다.
