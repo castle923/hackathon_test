@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { clock, tasks, deliverable, FLAG, STATE, readJSON, writeJSON, readStdin, AFK_DIR } from "./lib.mjs";
 import path from "node:path";
+if (process.env.AFK_ROLE) process.exit(0); // Claude worker started by Main: no git sync, stop when its task is done
 
 await readStdin();
 const cfg = readJSON(path.join(AFK_DIR, "config.json"), {});

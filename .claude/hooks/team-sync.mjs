@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, AFK_DIR, readJSON, writeJSON, readStdin } from "./lib.mjs";
+if (process.env.AFK_ROLE) process.exit(0); // Claude worker started by Main: no git sync, stop when its task is done
 
 const SYNC = path.join(AFK_DIR, "sync.json");
 const TEAM = path.join(ROOT, "docs", "TEAM.md");

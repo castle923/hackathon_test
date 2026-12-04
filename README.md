@@ -36,9 +36,16 @@ node .agents/hooks/ag.mjs on
 
 그다음 에이전트에게 "AGENTS.md대로 TASKS.md의 내 파트 항목을 처리하라"고 지시하고 손을 뗀다. 셀프 채점은 "judge 스킬로 채점하라"고 하면 심사관 서브에이전트 3명(`.agents/agents/`)이 병렬로 돈다. 끝내려면 `node .agents/hooks/ag.mjs off`. Antigravity 설정에서 Terminal execution policy를 Turbo, Review policy를 Always Proceed로 두고, Customizations > Hooks에서 훅이 켜져 있는지 확인한다.
 
-### Codex
+### Codex (메인) + Claude 작업자
 
-`.codex/config.toml`(승인 없음)과 `.codex/hooks.json`. 독립 메시지로 `$afk`.
+각 노트북에서 **Codex가 메인(총괄)** 이고, Claude Code 4개가 작업자(빌더 `b1`·`b2`, 리뷰어 `rv`, 테스터 `qa`)로 병렬로 돈다. GitHub 저장소를 바꾸는 일(커밋·푸시·pull·병합·PR·배포·패키지 설치)은 **메인만** 한다. 작업자는 메인이 준 경로 안에서만 파일을 고치고 보고서를 남긴다. 리뷰어는 파일을 고치지 않는다. 훅이 이 규칙을 강제한다.
+
+- 세션 전 준비: `claude`에 로그인하고, 이 폴더에서 `claude`를 한 번 대화형으로 실행해 신뢰 확인 창을 수락한다. Codex에서 `/hooks`로 바뀐 훅을 신뢰한다.
+- 시작: Codex에 독립 메시지로 `$afk`를 보낸 뒤 "`$team`대로 진행하라"고 지시한다.
+- 메인이 쓰는 명령: `node .codex/team/team.mjs spawn|status|wait|result|changed|stop`. 작업자 로그는 `.claude/afk/workers/`에 남는다(커밋 안 됨).
+- 규칙 검사: `node .codex/team/team.test.mjs`.
+
+설정 파일은 `.codex/config.toml`(승인 없음)과 `.codex/hooks.json`이다.
 
 ### 배포
 

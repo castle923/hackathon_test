@@ -32,6 +32,40 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),cp=require('node:child_process');const r=cp.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();const x=cp.spawnSync(process.execPath,[p.join(r,'.claude','hooks','main-only.mjs'),'tool','codex'],{input:require('node:fs').readFileSync(0),encoding:'utf8'});process.stdout.write(x.stdout||'');process.exitCode=x.status||0\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),cp=require('node:child_process');const r=cp.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();const x=cp.spawnSync(process.execPath,[p.join(r,'.claude','hooks','main-only.mjs'),'start','codex'],{input:require('node:fs').readFileSync(0),encoding:'utf8'});process.stdout.write(x.stdout||'');process.exitCode=x.status||0\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path'),cp=require('node:child_process');const r=cp.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();const x=cp.spawnSync(process.execPath,[p.join(r,'.claude','hooks','main-only.mjs'),'stop','codex'],{input:require('node:fs').readFileSync(0),encoding:'utf8'});process.stdout.write(x.stdout||'');process.exitCode=x.status||0\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

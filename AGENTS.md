@@ -32,6 +32,14 @@
 10. **스코프 동결:** MVP(데모 경로 + 기록 + 통계 + 배포 URL) 밖의 새 기능은 만들지 않고 TASKS.md `## Backlog`에 `- 💡`로만 적는다.
 11. **대화형 명령 금지:** 입력을 기다리는 명령에는 `-y`, `--yes`, `--no-edit`를 붙인다(`npm init -y`, `npx --yes`, `git merge --no-edit`). 개발 서버는 백그라운드로 띄우고 확인 후 종료한다. 모든 명령에 제한 시간을 둔다.
 
+## 팀 구조: 메인 한 명이 전체 흐름을 관리한다
+
+- 각자의 노트북에서 **Main = Codex(총괄)** 가 Claude Code 작업자 4명(`b1`·`b2` 빌더, `rv` 리뷰어, `qa` 테스터)을 병렬로 띄운다. 방법은 `$team` 스킬(`.agents/skills/team/SKILL.md`)과 `node .codex/team/team.mjs`.
+- **GitHub 저장소를 바꾸는 일은 메인만 한다:** `git add/commit/push/pull/merge/rebase/checkout/stash`, `gh pr·issue` 쓰기, 배포, `npm install`. 메인은 작업자 결과를 build·test·리뷰로 확인한 뒤 직접 커밋·푸시한다.
+- 작업자(`AFK_ROLE` 환경변수가 있는 Claude)는 메인이 준 `--scope` 안에서만 파일을 고치고(리뷰어는 수정 금지), 질문 없이 할당된 작업만 한 뒤 보고서(STATUS·CHANGED·VERIFIED·ISSUES·NEXT)를 남기고 멈춘다. TASKS·PROGRESS·TEAM 문서와 공용 계약은 메인이 고친다.
+- Codex 자체 서브에이전트, Claude의 하위 에이전트(`agent_id`), Antigravity의 `invoke_subagent` 서브에이전트도 저장소를 바꾸지 못한다(읽기·실행·보고만).
+- 강제는 훅이 한다: `.claude/hooks/main-only.mjs`(Codex `.codex/hooks.json`, Claude `.claude/settings.json`), Antigravity `.agents/hooks/ag.mjs`. 검사: `node .codex/team/team.test.mjs`.
+
 ## 항목 하나의 순서
 
 1. `node .claude/hooks/team-sync.mjs --force`로 팀원 커밋을 받고, `docs/TEAM.md`에서 나 또는 `전체` 대상 열린 코멘트와 나에게 온 PR(`gh pr list`)을 먼저 본다.
@@ -58,5 +66,5 @@
   - **서브에이전트(`.agents/agents/`)**: 심사관 `judge-founder`·`judge-engineer`·`judge-investor`와 `demo-qa`. 모두 파일을 고치지 않는 읽기·실행 전용이다.
   - **병렬 실행**: 심사관 3명은 `invoke_subagent` 한 번에 `Subagents` 배열로 함께 넘겨 동시에 돌린다(작업 공간 `inherit`). 데모 검증이 필요하면 `demo-qa`를 띄워 두고 기다리지 않고 내 다음 TASKS 항목을 계속한다. 결과가 오면 BROKEN·TOP_FIXES 중 결과물에 직결되는 것만 내 파트 TASKS에 넣는다.
   - **코드를 쓰는 서브에이전트는 만들지 않는다.** 같은 노트북에서 두 에이전트가 같은 저장소를 고치면 팀원 4명 사이의 충돌 규칙이 깨진다. 병렬 구현은 팀원 간 파트 분담으로만 한다.
-- **Codex:** 독립 메시지로 `$afk`를 보내고 훅이 활성화를 확인한 세션에서만 작업한다. 항목을 시작하기 전 `node .codex/afk/afk.mjs status`를 실행한다. 검증은 `$verification-loop`, 웹 데모는 `$browser-qa`.
+- **Codex(메인):** 독립 메시지로 `$afk`를 보내고 훅이 활성화를 확인한 세션에서만 작업한다. 이어서 `$team`대로 작업자를 나눠 띄운다. 항목을 시작하기 전 `node .codex/afk/afk.mjs status`를 실행한다. 검증은 `$verification-loop`, 웹 데모는 `$browser-qa`.
 - 공통: 자유시간이 되면 하던 항목을 안전한 지점에서 끝내 커밋·푸시하고 PROGRESS.md 맨 위 `## 사람이 볼 것`(완료·막힘·HUMAN QUEUE·다음 계획)을 갱신한다.

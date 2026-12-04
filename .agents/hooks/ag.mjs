@@ -5,11 +5,18 @@
 //   turn     (PreInvocation)  → inject the clock line only when the phase changes
 //   tool     (PreToolUse)     → auto-approve normal work, hard-deny dangerous or human-only actions
 //   stop     (Stop)           → keep working while AFK/TASKS say so (same caps as the Claude Stop hook)
-// CLI: node .agents/hooks/ag.mjs on|off|status   (AFK flag, shared with Claude Code)
+// CLI: node .agents/hooks/ag.mjs on|off|status   (AFK flag, shared with Claude Code; on/off also reset the main agent)
+//
+// Main-agent-only writes: Antigravity's PreToolUse input has no parent/subagent field, only conversationId.
+// The first conversation that calls a tool after `on`/`off` becomes the MAIN agent (the owner). Any other
+// conversation (a subagent from invoke_subagent, swarm worker, …) may read and run, but may not change the
+// repository (same rule as .claude/hooks/main-only.mjs for Codex and Claude Code). Ownership moves to another
+// conversation only after the owner has been idle for 10 minutes and has not just launched subagents.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isWriteCommand, SUBAGENT_RULE } from "../../.claude/hooks/main-only.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const HOOKS = path.join(ROOT, ".claude", "hooks");
@@ -38,7 +45,9 @@ async function readInput() {
 
 // ---- CLI: AFK on/off/status (same flag as Claude's /afk) ----
 if (["on", "off", "status"].includes(mode)) {
-  process.stdout.write(node("afk-toggle.mjs", [mode]) + "\n");
+  if (mode !== "status") { const s = readJSON(AG_STATE, {}); delete s.owner; delete s.subUntil; writeJSON(AG_STATE, s); }
+  const owner = readJSON(AG_STATE, {}).owner;
+  process.stdout.write(node("afk-toggle.mjs", [mode]) + (owner ? ` | main=${owner.id}` : " | main=(다음에 도구를 쓰는 대화)") + "\n");
   process.exit(0);
 }
 
@@ -79,6 +88,32 @@ if (mode === "tool") {
   const name = input.toolCall?.name || "";
   const args = input.toolCall?.args || {};
   const deny = (reason) => out({ decision: "deny", reason });
+
+  // Who is calling: the main agent (owner) or a parallel subagent?
+  const now = Date.now();
+  const conv = String(input.conversationId || "");
+  const ag = readJSON(AG_STATE, {});
+  let isMain = true;
+  if (conv) {
+    const o = ag.owner;
+    const ownerIdle = !o || (now - o.at > 10 * 60000 && !(ag.subUntil > now));
+    if (!o || o.id === conv || ownerIdle) ag.owner = { id: conv, at: now };
+    else isMain = false;
+    if (isMain && name === "invoke_subagent") ag.subUntil = now + 30 * 60000;
+    writeJSON(AG_STATE, ag);
+  }
+  if (name === "invoke_subagent") {
+    const subs = Array.isArray(args.Subagents) ? args.Subagents : [];
+    if (subs.some((s) => /^(branch|share)$/i.test(String(s?.Workspace || "")))) {
+      deny("서브에이전트는 Workspace를 inherit으로만 띄운다(branch·share는 저장소에 브랜치·작업 트리를 만든다). 서브에이전트는 읽기·실행·보고만 한다.");
+    }
+  }
+  if (!isMain) {
+    const cmd = String(args.CommandLine || "");
+    if (["write_file", "edit_file"].includes(name)) deny(`[main-only] ${SUBAGENT_RULE}`);
+    if (name === "run_command" && (isWriteCommand(cmd) || /ag\.mjs/.test(cmd))) deny(`[main-only] ${SUBAGENT_RULE}`);
+  }
+
   const human = (what) => deny(`${what}은(는) 사람 몫이다. 실행하지 말고 docs/PROGRESS.md의 HUMAN QUEUE에 해결 제안서(문제/시도/사람이 실행할 명령/소요 시간/영향)로 올린 뒤 우회해서 다음 작업을 계속하라.`);
 
   if (name === "ask_question") {
@@ -121,6 +156,9 @@ if (mode === "tool") {
 if (mode === "stop") {
   const reason = input.terminationReason || "";
   if (["USER_CANCELED", "ERROR"].includes(reason)) out({ decision: "stop" });
+  // Subagents report back and stop; only the main agent is kept working on TASKS.
+  const owner = readJSON(AG_STATE, {}).owner;
+  if (owner && input.conversationId && owner.id !== input.conversationId) out({ decision: "stop" });
   const res = node("afk-continue.mjs", [], JSON.stringify(input));
   let verdict = null;
   try { verdict = JSON.parse(res); } catch {}

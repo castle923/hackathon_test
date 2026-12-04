@@ -82,6 +82,10 @@
    - 조건: 최신 main을 받은 뒤 `npm run build`와 `npm test`가 통과했을 때만. 배포 후 출력된 URL을 열어 데모 경로를 확인하고, README에 `데모 URL: https://...` 한 줄을 유지한다.
    - 로그인 만료·권한 오류가 나면 재시도하지 않고 HUMAN QUEUE에 올린다. 다른 Firebase 명령(`firebase deploy` 전체, functions, 프로젝트 설정)은 실행하지 않는다.
    - 다른 파트는 배포하지 않는다. 배포가 필요하면 P4 대상 코멘트를 남긴다.
+15. **저장소는 메인만 바꾼다 (Main = Codex 총괄, Claude = 작업자).**
+   - 메인(Codex)이 `.codex/team/team.mjs`로 Claude 작업자 4명(빌더 2·리뷰어·테스터)을 병렬로 띄우고, 결과를 확인해 직접 커밋·푸시·병합·배포한다(`.agents/skills/team/SKILL.md`).
+   - **환경변수 `AFK_ROLE`이 있으면 너는 작업자다. 이 항목이 위 1·2·4·6·9·11번보다 우선한다:** TASKS를 스스로 고르지 않고 프롬프트로 받은 작업만 한다. 파일은 프롬프트의 SCOPE 안에서만 고친다(리뷰어는 수정 금지). git 쓰기(add·commit·push·pull·merge·rebase·checkout·stash), gh 쓰기, 배포, 패키지 설치, TASKS·PROGRESS·TEAM 수정, 다른 에이전트 실행은 하지 않는다. 끝나면 보고서(STATUS·CHANGED·VERIFIED·ISSUES·NEXT)를 남기고 멈춘다.
+   - 작업자 안의 하위 에이전트(Task 도구)도 읽기·실행·보고만 한다. 훅 `.claude/hooks/main-only.mjs`가 위반을 막는다.
 
 ## 5. 파일 지도
 

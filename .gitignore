@@ -31,3 +31,7 @@ firebase-debug.log
 # large model weights (do not commit; YOLO is on hold)
 *.pt
 *.onnx
+
+# subagent tracking (per machine)
+.claude/afk/subagents.json
+.claude/afk/workers/
